@@ -1,0 +1,36 @@
+name: README Lint & Validate
+
+on:
+  pull_request:
+    paths:
+      - README.md
+
+jobs:
+  lint-and-validate:
+    name: Lint and validate README.md
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Structural lint (markdownlint-cli2)
+        run: npm run lint:md
+
+      - name: Link validation (markdown-link-check)
+        run: npm run lint:links
+
+      - name: Content-presence validation (remark AST)
+        run: npm run validate:readme
+
+      - name: Placeholder-presence check
+        run: npm run check:placeholders

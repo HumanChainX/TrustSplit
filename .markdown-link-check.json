@@ -1,0 +1,11 @@
+{
+  "retryOn429": true,
+  "retryCount": 3,
+  "fallbackRetryDelay": "30s",
+  "timeout": "10s",
+  "ignorePatterns": [
+    { "pattern": "^(?!http)" },
+    { "pattern": "^https://github\\.com/your-org" },
+    { "pattern": "^http://localhost" }
+  ]
+}

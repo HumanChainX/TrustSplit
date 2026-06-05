@@ -1,0 +1,18 @@
+{
+  "name": "trustsplit",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "lint:md": "markdownlint-cli2 \"README.md\"",
+    "lint:links": "markdown-link-check -c .markdown-link-check.json README.md",
+    "check:placeholders": "node scripts/check-placeholders.mjs",
+    "validate:readme": "node scripts/validate-readme.mjs"
+  },
+  "devDependencies": {
+    "markdown-link-check": "3.14.2",
+    "markdownlint-cli2": "0.22.1",
+    "remark": "15.0.1",
+    "remark-parse": "11.0.0",
+    "unified": "11.0.5"
+  }
+}
